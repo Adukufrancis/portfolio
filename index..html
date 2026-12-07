@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francis Aduku – Software Engineer</title>
+<meta name="claude:search" content="A software engineer's personal website in a clean white and blue style with dark terminal panels: a live terminal that types out deploys and tests, an animated transit-style map of the systems he built with trains moving along the lines, a tabbed case study, filterable projects, a career timeline and a command palette. Also a developer portfolio, personal site or CV website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident engineer who ships real systems; precise, a little playful.
+   IDEA: an operations control room: live terminal, network map with trains running, status lights.
+   PICTURE: the Zoni network map with moving trains, under a terminal that types real work.
+   COLOUR and TYPE: clean white, ink navy #0b1324, blue #2563eb, sky #0ea5e9, deep navy #1e3a8a; dark terminal panels; Inter Tight + Inter, JetBrains Mono.
+   LAYOUT: sticky nav; hero = headline + terminal side by side, map full width below; case study tabs; filterable cards; timeline; contact console. */
+:root{color-scheme:light;--bg:#ffffff;--p:#f5f8ff;--p2:#eaf1ff;--ln:#e1e8f4;--ink:#0b1324;--mute:#55617a;--lime:#2563eb;--coral:#0ea5e9;--teal:#2563eb;--glow:rgba(37,99,235,.10);--tb:#0b1220;--tb2:#121b30;--tln:#1f2a44}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.06;text-wrap:balance;margin:0;font-weight:700}
+a{color:var(--teal)}.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
+.in{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--ln)}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--ln);transform:translateZ(0)}
+nav .in{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 18px "Inter Tight",sans-serif}
+.logo i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--lime);color:var(--bg);font-style:normal;font-size:14px}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px}
+.links a:hover,.links a.at{color:var(--ink);background:var(--p)}
+.kbtn{display:flex;align-items:center;gap:8px;background:var(--p);border:1px solid var(--ln);color:var(--mute);border-radius:10px;padding:0 12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
+.kbtn kbd{font:600 12px "JetBrains Mono",monospace;border:1px solid var(--ln);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.hire{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:0 16px;min-height:40px;display:flex;align-items:center;border-radius:10px;white-space:nowrap}
+@media(max-width:900px){.links{display:none}.kbtn{margin-left:auto}}
+@media(max-width:480px){.kbtn kbd{display:none}.logo span{display:none}}
+</style>
+<nav aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top"><i>FA</i><span>Francis Aduku</span></a>
+    <div class="links" id="links">
+      <a href="#zoni">Zoni</a><a href="#work">Projects</a><a href="#stack">Stack</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </div>
+    <button class="kbtn" id="kopen" type="button" aria-label="Open the command menu"><span>Jump to…</span><kbd>Ctrl K</kbd></button>
+    <a class="hire" href="#contact">Hire me</a>
+  </div>
+</nav>
+
+<style>
+.hero{padding:clamp(40px,6vw,80px) 0 0;border:0;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 10% 0%,rgba(37,99,235,.10),transparent 70%),radial-gradient(600px 400px at 95% 25%,rgba(14,165,233,.10),transparent 70%);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;position:relative}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);font-weight:500;border:1px solid var(--ln);background:var(--p);padding:6px 14px;border-radius:999px}
+.status b{width:9px;height:9px;border-radius:50%;background:#5be39b;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(91,227,155,.6)}70%{box-shadow:0 0 0 10px rgba(91,227,155,0)}100%{box-shadow:0 0 0 0 rgba(91,227,155,0)}}
+.hero h1{font-size:clamp(40px,6.2vw,74px);font-weight:800;letter-spacing:-.03em;margin:22px 0 18px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.sub{color:var(--mute);font-size:clamp(17px,1.6vw,19px);max-width:34em;margin:0 0 28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--ln);color:var(--ink);background:var(--p);transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--teal)}
+.btn:not(.main){background:#fff}
+.btn.main{background:var(--lime);border-color:var(--lime);color:#fff;box-shadow:0 8px 24px rgba(37,99,235,.25)}
+.term{background:var(--tb);border:1px solid var(--tln);border-radius:16px;box-shadow:0 30px 70px rgba(15,23,42,.22);overflow:hidden}
+.tbar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--tln);background:var(--tb2)}
+.tbar i{width:11px;height:11px;border-radius:50%}.tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#f5c451}.tbar i:nth-child(3){background:#5be39b}
+.tbar span{margin-left:8px;color:#94a3b8;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbody{padding:16px 18px;height:330px;overflow:hidden;overflow-anchor:none;font-size:13.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.tbody{color:#e2e8f0}.tbody .c{color:#e2e8f0}.tbody .ok{color:#4ade80}.tbody .dim{color:#94a3b8}.tbody .hot{color:#38bdf8}
+.cur{display:inline-block;width:8px;height:16px;background:#60a5fa;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.tbody{height:270px;font-size:12.5px}}
+</style>
+<header class="hero" id="top">
+  <div class="in">
+    <div class="hgrid">
+      <div>
+        <span class="status"><b></b>Open to software engineering roles</span>
+        <h1>I build the software an <em>office runs on.</em></h1>
+        <p class="sub">I'm Francis, a software engineer in Abuja. I ship production systems that about 80 people use every day: attendance, rotas, payroll, a call centre and bulk messaging, from the database to the screen.</p>
+        <div class="acts">
+          <a class="btn main" href="#zoni">See what I built →</a>
+          <a class="btn" href="https://github.com/Adukufrancis" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/francis-aduku-766096384" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="term" aria-label="A terminal typing out recent work">
+        <div class="tbar"><i></i><i></i><i></i><span class="mono">francis@zoni: ~/zoni-payroll</span></div>
+        <div class="tbody mono" id="tty" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.mapwrap{position:relative;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ln);background:linear-gradient(180deg,#f3f7ff,#ffffff)}
+.maplbl{position:absolute;left:max(4vw,16px);top:14px;margin:0;font-size:13px;color:var(--mute);z-index:1}
+.maplbl b{color:var(--ink);font-weight:600}
+#map{position:relative;height:clamp(300px,34vw,400px)}
+#map canvas{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(0)}
+#map{contain:strict}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln)}
+.stats div{padding:22px max(2vw,14px) 26px;border-right:1px solid var(--ln)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 clamp(30px,4vw,46px)/1 "Inter Tight",sans-serif;color:var(--lime)}
+.stats span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--ln)}}
+</style>
+<div class="mapwrap" role="img" aria-label="Animated route map of Zoni: a People line, a Calls line and a Messaging line meet at a Zoni hub, with trains moving between feature stations.">
+  <p class="maplbl mono"><b>zoni.network</b> · a live map of the systems I built</p>
+  <div id="map"><canvas id="cv"></canvas></div>
+  <div class="stats" id="stats">
+    <div><b data-n="10">10</b><span>features live in production</span></div>
+    <div><b data-n="78">78</b><span>staff on the rota I built</span></div>
+    <div><b data-n="89000">89,000</b><span>contacts in one upload</span></div>
+    <div><b data-n="2">2</b><span>databases tested on every change</span></div>
+  </div>
+</div>
+
+<style>
+.eyebrow{color:var(--teal);font-weight:600;font-size:15px;margin:0 0 12px}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.02em;margin-bottom:14px}
+.lede{color:var(--mute);font-size:18px;max-width:58ch;margin:0 0 36px}
+.case{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:1px solid transparent;color:var(--mute);font:inherit;font-weight:600;padding:12px 14px;border-radius:12px;cursor:pointer;min-height:48px}
+.tab i{width:10px;height:10px;border-radius:50%;flex:none}
+.tab:hover{color:var(--ink);background:var(--p)}
+.tab[aria-selected=true]{color:var(--ink);background:var(--p);border-color:var(--ln)}
+.pane{background:var(--p);box-shadow:0 20px 50px rgba(15,23,42,.06);border:1px solid var(--ln);border-radius:18px;padding:clamp(22px,3vw,36px);position:relative;overflow:hidden;min-height:340px}
+.pane::after{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,85%) var(--my,0%),var(--glow),transparent 70%);pointer-events:none}
+.pane>*{position:relative}
+.pane h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+.pane .tag{color:var(--mute);margin:0 0 22px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cols h4{margin:0 0 6px;font-size:14px;color:var(--lime);font-weight:600}
+.cols p{margin:0;font-size:15.5px}
+.chipr{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font:13px "JetBrains Mono",monospace;padding:5px 11px;border-radius:8px;border:1px solid #cfdcf6;color:var(--teal);background:#fff}
+@media(max-width:900px){.case{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tab{flex:none;scroll-snap-align:start}.cols{grid-template-columns:1fr}}
+</style>
+<section id="zoni">
+  <div class="in">
+    <p class="eyebrow rv">Case study</p>
+    <h2 class="rv">Zoni: replacing Zoho with our own platform</h2>
+    <p class="lede rv">PBAT DMO needed one system for staff, attendance, pay, calls and messaging. The company's founder leads the architecture; I design and ship the features end to end, and support the people who use them. The code is private, so here's how each part works.</p>
+    <div class="case rv">
+      <div class="tabs" role="tablist" id="tabs" aria-label="Zoni features"></div>
+      <div class="pane" id="pane" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 26px}
+.fb{background:var(--p);border:1px solid var(--ln);color:var(--mute);font:inherit;font-size:14px;font-weight:600;padding:0 16px;min-height:40px;border-radius:999px;cursor:pointer}
+.fb[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 18px 40px rgba(37,99,235,.12)}
+.thumb{height:150px;position:relative;border-bottom:1px solid var(--ln);background:#fff}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.cb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kind{font:600 12px "JetBrains Mono",monospace;color:var(--coral)}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.card a{font-weight:600;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.card a:hover{text-decoration:underline}
+</style>
+<section id="work">
+  <div class="in">
+    <p class="eyebrow rv">Projects</p>
+    <h2 class="rv">More things I've built</h2>
+    <p class="lede rv">Live systems with real users, and a product demo I designed and built.</p>
+    <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.sg{background:var(--p);border:1px solid var(--ln);border-radius:18px;padding:22px}
+.sg h3{font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sg h3 i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;font-style:normal;color:#fff}
+.sk{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--ln);font-size:15px}
+.sk span:last-child{color:var(--mute);font-size:13px;white-space:nowrap}
+</style>
+<section id="stack">
+  <div class="in">
+    <p class="eyebrow rv">Stack</p>
+    <h2 class="rv">Tools I ship with</h2>
+    <p class="lede rv">Each one used in production, not just in tutorials.</p>
+    <div class="stk" id="stk"></div>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;padding-left:34px;max-width:860px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--ln)}
+.tl .bar{position:absolute;left:9px;top:8px;width:3px;border-radius:3px;height:0;background:linear-gradient(#2563eb,#0ea5e9);box-shadow:0 0 12px rgba(37,99,235,.45)}
+.ev{position:relative;padding:0 0 34px;opacity:.35;transform:translateX(18px);transition:opacity .5s ease,transform .5s ease}
+.ev.lit{opacity:1;transform:none}
+.ev::before{content:"";position:absolute;left:-31px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ln);transition:border-color .3s,background .3s,box-shadow .3s,transform .3s}
+.ev.lit::before{border-color:var(--teal);transform:scale(1.15)}
+.ev.here::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 7px var(--glow)}
+.ev .card2{background:transparent;border-radius:14px;padding:0;transition:background .4s,padding .4s,box-shadow .4s}
+.ev.here .card2{background:var(--p);padding:14px 18px;box-shadow:0 14px 34px rgba(37,99,235,.10);margin-left:-18px}
+@media (prefers-reduced-motion:reduce){.ev{opacity:1;transform:none}}
+.ev .y{font:600 13px "JetBrains Mono",monospace;color:var(--teal)}
+.ev h3{font-size:21px;margin:4px 0 2px}
+.ev .w{color:var(--lime);font-size:15px;margin:0 0 6px}
+.ev p{margin:0;color:var(--mute);max-width:62ch}
+</style>
+<section id="journey">
+  <div class="in">
+    <p class="eyebrow rv">Journey</p>
+    <h2 class="rv">From Lokoja to production</h2>
+    <p class="lede rv">Scroll down the line: from school in Lokoja to shipping production software.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cbox{background:var(--tb);color:#e2e8f0;border:1px solid var(--tln);box-shadow:0 24px 60px rgba(15,23,42,.18);border-radius:16px;padding:22px;font-size:14.5px;line-height:2;overflow-wrap:anywhere}
+.cbox .k{color:#94a3b8}.cbox .v{color:#bfdbfe}
+.cbox a{color:#93c5fd}
+.copy{font:600 13px Inter,sans-serif;background:var(--tb2);border:1px solid var(--tln);color:#e2e8f0;border-radius:8px;padding:2px 10px;margin-left:8px;cursor:pointer;min-height:30px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--ln)}
+footer kbd{border:1px solid var(--ln);border-radius:5px;padding:1px 6px;font-size:12px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+</style>
+<section id="contact">
+  <div class="in contact">
+    <div class="rv">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's build something people use every day.</h2>
+      <p class="lede">I'm looking for a software engineering role where I can keep shipping. Email is the quickest way to reach me.</p>
+      <div class="acts"><a class="btn main" href="mailto:francisaduku00@gmail.com">Email me →</a><a class="btn" href="https://www.linkedin.com/in/francis-aduku-766096384" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+    <div class="cbox mono rv">
+      <div><span class="k">$ whoami</span></div>
+      <div><span class="k">name     </span><span class="v">Francis Ojonugwa Aduku</span></div>
+      <div><span class="k">role     </span><span class="v">Software engineer</span></div>
+      <div><span class="k">location </span><span class="v">Abuja, Nigeria</span></div>
+      <div><span class="k">email    </span><span class="v">francisaduku00@gmail.com</span><button class="copy" id="cp" type="button">Copy</button></div>
+      <div><span class="k">github   </span><a href="https://github.com/Adukufrancis" target="_blank" rel="noopener">github.com/Adukufrancis</a></div>
+      <div><span class="k">linkedin </span><a href="https://www.linkedin.com/in/francis-aduku-766096384" target="_blank" rel="noopener">francis-aduku</a></div>
+      <div><span class="k">status   </span><span class="v" style="color:#4ade80">● available</span></div>
+    </div>
+  </div>
+</section>
+<footer><div class="in">© 2026 Francis Aduku · Press <kbd class="mono">Ctrl K</kbd> to jump anywhere on this site.</div></footer>
+
+<style>
+.pal{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.4);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+.pal.open{display:flex}
+.pbox{width:min(560px,100%);background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:0 30px 80px rgba(15,23,42,.3);overflow:hidden}
+.pbox input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ln);color:var(--ink);font:16px Inter,sans-serif;padding:16px 18px;outline:none}
+.pbox ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+.pbox li{padding:12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.pbox li span{color:var(--mute);font-size:13px}
+.pbox li.sel{background:var(--p2);color:var(--lime);font-weight:600}
+</style>
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command menu">
+  <div class="pbox"><input id="pq" placeholder="Type to jump: zoni, projects, email…" autocomplete="off" aria-label="Search the site"><ul id="pl"></ul></div>
+</div>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL = { people: '#2563eb', calls: '#0ea5e9', msg: '#1e3a8a' };
+
+// ---------- terminal ----------
+const SCRIPT = [
+  ['c', '$ npm test'], ['dim', '  rota · attendance · calls · sms · 2 databases'], ['ok', '✓ 276 tests passing'],
+  ['c', '$ zoni rota import New_Rota_Dec2026.xlsx'], ['dim', '  reading calendar sheets …'], ['ok', '✓ 78 staff matched · 24 night · 54 day'], ['dim', '  earlier months kept as they were'],
+  ['c', '$ zoni sms upload rivers-contacts.csv'], ['ok', '✓ 89,000 contacts saved in one bulk insert'],
+  ['c', '$ zoni calls --live'], ['hot', '● team lead options: listen · whisper · join'],
+  ['c', '$ git push origin main'], ['ok', '✓ shipped to production'],
+];
+const tty = $('#tty');
+if (still) tty.innerHTML = SCRIPT.map(([k, t]) => `<span class="${k}">${esc(t)}</span>`).join('\n');
+else {
+  let line = 0, ch = 0, html = '';
+  const tick = () => {
+    if (line >= SCRIPT.length) { setTimeout(() => { line = 0; ch = 0; html = ''; tick(); }, 4000); return; }
+    const [k, t] = SCRIPT[line], typing = k === 'c';
+    if (typing && ch < t.length) { ch++; tty.innerHTML = html + `<span class="c">${esc(t.slice(0, ch))}</span><span class="cur"></span>`; tty.scrollTop = tty.scrollHeight; setTimeout(tick, 30 + Math.random() * 40); return; }
+    html += `<span class="${k}">${esc(t)}</span>\n`; line++; ch = 0;
+    tty.innerHTML = html + '<span class="cur"></span>'; tty.scrollTop = tty.scrollHeight;
+    setTimeout(tick, typing ? 260 : 450);
+  };
+  tick();
+}
+
+// ---------- network map with trains ----------
+const cv = $('#cv'), ctx = cv.getContext('2d');
+const STOPS = { people: ['Attendance', 'Rota', 'Payroll', 'Reports'], calls: ['Browser phone', 'Call groups', 'Recordings', 'Live listen'], msg: ['Bulk SMS', 'Push', 'Mobile app'] };
+let W = 0, H = 0, paths = {}, trains = [];
+const build = () => {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const small = W < 600, x0 = small ? 16 : 48, x1 = W - x0, hub = { x: W / 2, y: H * .56 }, off = small ? W * .2 : 150, b = small ? 24 : 50;
+  const ys = { people: H * .3, calls: H * .56, msg: H * .82 };
+  paths = {};
+  for (const k of Object.keys(ys)) {
+    const y = ys[k];
+    if (k === 'calls') { paths[k] = [[x0, y], [x1, y]]; continue; }
+    const d = y < hub.y ? 1 : -1;
+    paths[k] = [[x0, y], [hub.x - off - b, y], [hub.x - off + b * .3, y + d * b * .6], [hub.x - 34, hub.y - d * 26], [hub.x + 34, hub.y - d * 26], [hub.x + off - b * .3, y + d * b * .6], [hub.x + off + b, y], [x1, y]];
+  }
+  if (!trains.length) for (const k of Object.keys(paths)) for (let i = 0; i < 2; i++) trains.push({ k, t: Math.random(), v: (.0008 + Math.random() * .0006) * (i ? -1 : 1) });
+  paint();
+};
+const segLen = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const at = (p, t) => {
+  let L = 0; for (let i = 1; i < p.length; i++) L += segLen(p[i - 1], p[i]);
+  let d = L * t;
+  for (let i = 1; i < p.length; i++) { const s = segLen(p[i - 1], p[i]); if (d <= s) { const f = s ? d / s : 0; return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * f, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * f]; } d -= s; }
+  return p[p.length - 1];
+};
+const stroke = (p, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); };
+const paint = () => {
+  if (!W) return;
+  const small = W < 600;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(37,99,235,.06)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  for (const k of ['people', 'msg', 'calls']) { stroke(paths[k], 'rgba(15,23,42,.10)', small ? 12 : 16); stroke(paths[k], COL[k], small ? 6 : 8); }
+  ctx.font = `600 ${small ? 11 : 13}px Inter, sans-serif`;
+  for (const k of Object.keys(STOPS)) {
+    const all = STOPS[k], names = small ? [all[0], all[all.length - 1]] : all;
+    const ts = small ? [0.02, 0.98] : all.length === 3 ? [0.04, 0.27, 0.96] : [0.04, 0.27, 0.73, 0.96];
+    names.forEach((nm, i) => {
+      const [x, y] = at(paths[k], ts[i]), up = k !== 'msg';
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0b1324'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, small ? 5 : 7, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0b1324'; ctx.textAlign = small ? (i ? 'right' : 'left') : 'center';
+      ctx.fillText(nm, x, y + (up ? -16 : 27));
+    });
+  }
+  for (const tr of trains) {
+    const [x, y] = at(paths[tr.k], tr.t);
+    ctx.shadowColor = COL[tr.k]; ctx.shadowBlur = 14; ctx.fillStyle = '#fff'; ctx.strokeStyle = COL[tr.k]; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, small ? 5 : 6, 0, 7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+  }
+  const hx = W / 2, hy = H * .56, r = small ? 30 : 42;
+  ctx.globalAlpha = .12; ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(hx, hy, r + 10, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hx, hy, r, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#2563eb'; ctx.textAlign = 'center'; ctx.font = `800 ${small ? 14 : 18}px "Inter Tight", sans-serif`; ctx.fillText('Zoni', hx, hy + (small ? 5 : 6));
+};
+let seen = true, last = 0, size = '';
+const loop = (t) => {
+  if (seen && t - last > 33) { last = t; for (const tr of trains) { tr.t += tr.v * 2; if (tr.t > 1) tr.t -= 1; if (tr.t < 0) tr.t += 1; } paint(); }
+  requestAnimationFrame(loop);
+};
+const mapRO = new ResizeObserver(() => { const r = $('#map').getBoundingClientRect(), k = `${Math.round(r.width)}x${Math.round(r.height)}`; if (k !== size) { size = k; build(); } });
+mapRO.observe($('#map'));
+const mapIO = new IntersectionObserver((es) => { seen = es[0].isIntersecting; }); mapIO.observe($('#map'));
+if (!still) requestAnimationFrame(loop);
+document.fonts?.ready.then(paint);
+
+// ---------- counters ----------
+const fmt = (v) => Math.round(v).toLocaleString('en-US');
+const counted = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting || still) return; counted.unobserve(e.target);
+  for (const b of e.target.querySelectorAll('b[data-n]')) {
+    const n = +b.dataset.n, t0 = performance.now();
+    const step = (t) => { const f = Math.min(1, (t - t0) / 1400); b.textContent = fmt(n * (1 - (1 - f) ** 3)); if (f < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+}), { threshold: .4 });
+counted.observe($('#stats'));
+
+// ---------- case study ----------
+const CASE = [
+  ['people', 'Attendance', 'Who is in, who is late, who is absent', 'The office needed sign-in records people could trust, which couldn\'t be done from home.', 'QR check-in that only works on the office network, a calendar for each person with notes and leave, and an Absent mark for HR.', 'Managers see the day at a glance, and attendance feeds straight into pay.', ['Express', 'PostgreSQL', 'QR codes', 'Network checks']],
+  ['people', 'Rota', 'Day and night shifts for 78 staff', 'The office added night shifts, and rest days lived in a spreadsheet.', 'A rota with shift patterns, imported from Excel (pattern columns or a full calendar), one-day changes, and history so a new rota never rewrites earlier months.', 'HR imports the monthly rota in one step, and attendance knows who is meant to be in.', ['ExcelJS', 'Date logic', 'Data history']],
+  ['people', 'Daily reports', 'Attendance alerts after every shift starts', 'Management asked for a daily attendance summary without having to log in.', 'One report for the day shift and one for the night shift: who is in, late, absent, who left early, plus each person\'s month so far.', 'Leadership gets the numbers on their phones twice a day, automatically.', ['Telegram Bot API', 'Scheduling', 'Time zones']],
+  ['people', 'Payroll', 'Pay worked out from attendance', 'Days worked were copied by hand from the attendance spreadsheet into pay.', 'Monthly pay less days missed, payment records with receipts, and access only for the owner and the accountant.', 'Pay is consistent and traceable, and salaries stay private.', ['Roles and permissions', 'Money in kobo']],
+  ['calls', 'Call centre', 'Browser phone, call groups, live listen', 'Callers needed to phone supporters from one place, without seeing the numbers, and leads needed to review calls.', 'A browser phone on the company\'s own phone system, masked numbers, a call group per caller, retries for missed calls, recordings, and listen / whisper / join for team leads.', 'Callers work from one screen, nobody is called twice, and team leads can coach calls live.', ['WebRTC', 'SIP (JsSIP)', 'FreeSWITCH', 'Recordings']],
+  ['msg', 'Bulk SMS', 'Messages to contact groups, numbers hidden', 'Uploading a list of 89,000 contacts failed, and senders shouldn\'t see everyone\'s number.', 'CSV contact groups saved with a single bulk insert, masked numbers on screen, and a balance per user for sending.', 'Large lists upload in one go, and staff send without seeing full numbers.', ['Bulk insert', 'SMS gateway', 'CSV']],
+  ['msg', 'Notifications and app', 'Push on desktop and phone', 'Staff only saw new messages and leave decisions when they opened Zoni.', 'Web push for chat, leave and new call groups, and an installable web app with its own icon and a fast-loading shell.', 'Staff are told the moment something needs them.', ['Web Push', 'Service worker', 'PWA']],
+];
+const tabs = $('#tabs'), pane = $('#pane');
+tabs.innerHTML = CASE.map(([k, n], i) => `<button class="tab" role="tab" id="t${i}" aria-selected="${!i}" data-i="${i}"><i style="background:${COL[k]}"></i>${esc(n)}</button>`).join('');
+const show = (i) => {
+  const [, n, tag, prob, built, res, chips] = CASE[i];
+  tabs.querySelectorAll('.tab').forEach((t, j) => t.setAttribute('aria-selected', j === i));
+  pane.innerHTML = `<h3>${esc(n)}</h3><p class="tag">${esc(tag)}</p><div class="cols"><div><h4>The problem</h4><p>${esc(prob)}</p></div><div><h4>What I built</h4><p>${esc(built)}</p></div><div><h4>The result</h4><p>${esc(res)}</p></div></div><div class="chipr">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>`;
+  pane.setAttribute('aria-labelledby', `t${i}`);
+};
+tabs.addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) show(+t.dataset.i); });
+tabs.addEventListener('keydown', (e) => {
+  const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+  const cur = [...tabs.children].findIndex((t) => t.getAttribute('aria-selected') === 'true');
+  e.preventDefault(); const n = (cur + d + CASE.length) % CASE.length; show(n); tabs.children[n].focus();
+});
+pane.addEventListener('pointermove', (e) => { const r = pane.getBoundingClientRect(); pane.style.setProperty('--mx', `${e.clientX - r.left}px`); pane.style.setProperty('--my', `${e.clientY - r.top}px`); });
+show(0);
+
+// ---------- projects ----------
+const PROJ = [
+  ['live', 'Live site', 'PBAT Door-to-Door website', 'The movement\'s public website, built and hosted by me on Render with a Neon Postgres database.', '', '', 'site'],
+  ['live', 'Live app', 'QR attendance tracker', 'The office\'s first attendance app: a QR code that changes daily, sign-in by staff number, and check-in only on the venue\'s network. In use from 28 October 2026.', 'https://pbat-d2d-attendance.onrender.com', 'Open the app', 'qr'],
+  ['demo', 'Demo', 'Haven', 'Monthly rentals in Mauritius: filter homes by area and budget, read rent metrics, and send a rental request.', 'https://claude.ai/artifact/P8zs2sTSQwbbB4Jg2hMk5H', 'Open the demo', 'home'],
+];
+const ART = {
+  site: '<rect x="30" y="22" width="240" height="106" rx="8" fill="#eaf1ff" stroke="#cfdcf3"/><rect x="30" y="22" width="240" height="16" rx="8" fill="#dbe6fb"/><circle cx="42" cy="30" r="3" fill="#0ea5e9"/><circle cx="52" cy="30" r="3" fill="#93c5fd"/><rect x="46" y="52" width="110" height="12" rx="4" fill="#2563eb"/><rect x="46" y="72" width="150" height="7" rx="3" fill="#94a3b8"/><rect x="46" y="86" width="120" height="7" rx="3" fill="#94a3b8"/><rect x="46" y="104" width="60" height="14" rx="7" fill="#0ea5e9"/><rect x="190" y="50" width="64" height="64" rx="8" fill="#dbe6fb"/>',
+  qr: [...Array(49)].map((_, i) => ((i * 7919) % 5 > 1 ? `<rect x="${110 + (i % 7) * 12}" y="${33 + Math.floor(i / 7) * 12}" width="10" height="10" rx="2" fill="#2563eb"/>` : '')).join('') + '<rect x="104" y="27" width="92" height="92" rx="10" fill="none" stroke="#60a5fa" stroke-width="2"/>',
+  home: '<path d="M90 120V75l60-40 60 40v45z" fill="#eaf1ff" stroke="#60a5fa" stroke-width="2"/><rect x="138" y="88" width="24" height="32" rx="3" fill="#0ea5e9"/><rect x="104" y="84" width="20" height="16" rx="2" fill="#2563eb"/><rect x="176" y="84" width="20" height="16" rx="2" fill="#2563eb"/>',
+};
+let filt = 'all';
+const FL = [['all', 'All'], ['live', 'Live, real users'], ['demo', 'Demos']];
+const drawProj = () => {
+  $('#filters').innerHTML = FL.map(([k, t]) => `<button class="fb" type="button" data-f="${k}" aria-pressed="${filt === k}">${t}</button>`).join('');
+  $('#grid').innerHTML = PROJ.filter((p) => filt === 'all' || p[0] === filt).map(([, kind, n, d, u, t, a]) => `<article class="card"><div class="thumb"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ART[a]}</svg></div><div class="cb"><span class="kind">${esc(kind)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} →</a>` : ''}</div></article>`).join('');
+};
+$('#filters').addEventListener('click', (e) => { const b = e.target.closest('.fb'); if (b) { filt = b.dataset.f; drawProj(); } });
+drawProj();
+
+// ---------- stack ----------
+const STACK = [
+  ['JS', '#2563eb', 'Back end', [['Node.js and Express', 'daily'], ['PostgreSQL', 'production'], ['SQLite', 'dev and tests'], ['REST APIs, roles, auth', 'daily']]],
+  ['UI', '#0ea5e9', 'Front end', [['JavaScript, HTML, CSS', 'daily'], ['Mobile-first screens', 'daily'], ['Progressive web apps', 'shipped'], ['Accessible interfaces', 'by default']]],
+  ['CI', '#1e3a8a', 'Delivery', [['Git and GitHub', 'daily'], ['GitHub Actions', 'shipped'], ['Render and Neon', 'hosting'], ['node:test and Playwright', 'every change']]],
+  ['IO', '#3b82f6', 'Integrations', [['WebRTC and SIP', 'call centre'], ['SMS gateways', 'bulk SMS'], ['Telegram bots', 'reports'], ['Web push', 'notifications']]],
+];
+$('#stk').innerHTML = STACK.map(([ic, c, h, xs]) => `<div class="sg"><h3><i style="background:${c}">${ic}</i>${esc(h)}</h3>${xs.map(([a, b]) => `<div class="sk"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div>`).join('');
+
+// ---------- journey ----------
+const TL = [
+  ['Oct 2026 – now', 'Tech and Systems', 'PBAT DMO, Abuja', 'Building Zoni, the company\'s platform: attendance, rota, payroll, call centre, bulk SMS and notifications, used by about 80 staff. I also built and host the movement\'s website.', true],
+  ['2024 – 2026', 'BSc Software Engineering', 'Middlesex University Mauritius', 'Software design, data structures, databases and team projects.'],
+  ['IJMB', 'Interim Joint Matriculation Board programme', 'Baze University, Abuja', 'University entry programme.'],
+  ['2022 – 2024', 'Diploma in Software Engineering', 'NIIT', 'Two years of hands-on programming, from first web pages to full applications.'],
+  ['2016 – 2022', 'Secondary school', 'Julitola International School, Lokoja', 'Graduated at 16 and went straight into technology.'],
+];
+// The journey runs oldest to newest as you scroll down; the line fills and each stop lights up as you reach it.
+const tl = $('#tl');
+tl.innerHTML = '<div class="bar" id="tlbar"></div>' + TL.slice().reverse().map(([y, h, w, p]) => `<div class="ev"><div class="card2"><span class="y">${esc(y)}</span><h3>${esc(h)}</h3><p class="w">${esc(w)}</p><p>${esc(p)}</p></div></div>`).join('');
+const evs = [...tl.querySelectorAll('.ev')], bar = $('#tlbar');
+let tlTick = false;
+const tlScroll = () => {
+  tlTick = false;
+  const mid = innerHeight * .6, r = tl.getBoundingClientRect();
+  bar.style.height = `${Math.max(0, Math.min(r.height - 16, mid - r.top))}px`;
+  let cur = -1;
+  evs.forEach((e, i) => { const lit = e.getBoundingClientRect().top + 10 < mid; e.classList.toggle('lit', lit || still); if (lit) cur = i; });
+  evs.forEach((e, i) => e.classList.toggle('here', i === cur));
+};
+addEventListener('scroll', () => { if (!tlTick) { tlTick = true; requestAnimationFrame(tlScroll); } }, { passive: true });
+addEventListener('resize', tlScroll); tlScroll();
+
+// ---------- reveal on scroll, current section in nav ----------
+const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); rv.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.rv').forEach((el) => rv.observe(el));
+const navO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) document.querySelectorAll('#links a').forEach((a) => a.classList.toggle('at', a.getAttribute('href') === `#${e.target.id}`)); }), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('section[id]').forEach((s) => navO.observe(s));
+
+// ---------- copy email ----------
+$('#cp').addEventListener('click', async (e) => {
+  try { await navigator.clipboard.writeText('francisaduku00@gmail.com'); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select it'; }
+  setTimeout(() => { e.target.textContent = 'Copy'; }, 1800);
+});
+
+// ---------- command palette ----------
+const CMDS = [
+  ['Zoni case study', 'section', '#zoni'], ['Projects', 'section', '#work'], ['Stack', 'section', '#stack'], ['Journey', 'section', '#journey'], ['Contact', 'section', '#contact'],
+  ...CASE.map(([, n], i) => [`Zoni: ${n}`, 'case study', `tab:${i}`]),
+  ['Copy my email', 'action', 'copy'], ['Open GitHub', 'link', 'https://github.com/Adukufrancis'], ['Open LinkedIn', 'link', 'https://www.linkedin.com/in/francis-aduku-766096384'],
+];
+const pal = $('#pal'), pq = $('#pq'), pl = $('#pl');
+let list = [], sel = 0, opener = null;
+const render = () => {
+  const q = pq.value.trim().toLowerCase();
+  list = CMDS.filter(([n, k]) => !q || `${n} ${k}`.toLowerCase().includes(q)); sel = Math.min(sel, Math.max(0, list.length - 1));
+  pl.innerHTML = list.length ? list.map(([n, k], i) => `<li data-i="${i}" class="${i === sel ? 'sel' : ''}">${esc(n)}<span>${esc(k)}</span></li>`).join('') : '<li>Nothing found<span>try "zoni"</span></li>';
+};
+const openP = () => { opener = document.activeElement; pal.classList.add('open'); pq.value = ''; sel = 0; render(); pq.focus(); };
+const closeP = () => { pal.classList.remove('open'); opener?.focus?.(); };
+const go = (sel) => $(sel).scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+const run = (c) => {
+  if (!c) return; closeP(); const v = c[2];
+  if (v.startsWith('#')) go(v);
+  else if (v.startsWith('tab:')) { show(+v.slice(4)); go('#zoni'); }
+  else if (v === 'copy') $('#cp').click();
+  else { const a = document.createElement('a'); a.href = v; a.target = '_blank'; a.rel = 'noopener'; a.click(); }
+};
+$('#kopen').addEventListener('click', openP);
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.classList.contains('open') ? closeP() : openP(); return; }
+  if (!pal.classList.contains('open')) return;
+  if (e.key === 'Escape') closeP();
+  else if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, list.length); render(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + list.length) % Math.max(1, list.length); render(); }
+  else if (e.key === 'Enter') { e.preventDefault(); run(list[sel]); }
+});
+pq.addEventListener('input', () => { sel = 0; render(); });
+pl.addEventListener('click', (e) => { const li = e.target.closest('li[data-i]'); if (li) run(list[+li.dataset.i]); });
+pal.addEventListener('click', (e) => { if (e.target === pal) closeP(); });
+}
+</script>
+</body>
+</html>
